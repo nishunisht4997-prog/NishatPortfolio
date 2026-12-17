@@ -17,7 +17,7 @@ import {
   SiGithub,
   SiExpress,
   SiJavascript,
-  SiHtml5
+  SiHtml5,
 } from 'react-icons/si';
 import { FaCode, FaNode, FaCss3Alt, FaDatabase, FaServer, FaTools } from 'react-icons/fa';
 import { VscVscode } from "react-icons/vsc";
@@ -28,105 +28,102 @@ function TechStack() {
     {
       title: "Frontend Engineering",
       icon: FaCode,
-      color: "from-cyan-500/20 to-teal-500/20",
-      accent: "text-cyan-400",
-      borderColor: "hover:border-cyan-500/40",
+      color: "from-violet-500/15 to-purple-500/15",
+      accent: "text-violet-700",
+      borderColor: "hover:border-violet-300",
       description: "Building responsive, accessible, high-performance user interfaces.",
       skills: [
-        { name: "React.js", icon: SiReact, color: "#61DAFB", level: "Advanced" },
-        { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", level: "Proficient" },
-        { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#F7DF1E", level: "Advanced" },
-        { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", level: "Expert" },
-        { name: "HTML5", icon: SiHtml5, color: "#E34F26", level: "Expert" },
-        { name: "CSS3", icon: FaCss3Alt, color: "#1572B6", level: "Advanced" }
-      ]
+        { name: "React.js", icon: SiReact, color: "#0284C7", level: "Advanced" },
+        { name: "Next.js", icon: SiNextdotjs, color: "#0F172A", level: "Proficient" },
+        { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#CA8A04", level: "Advanced" },
+        { name: "Tailwind CSS", icon: SiTailwindcss, color: "#0891B2", level: "Expert" },
+        { name: "HTML5", icon: SiHtml5, color: "#EA580C", level: "Expert" },
+        { name: "CSS3", icon: FaCss3Alt, color: "#2563EB", level: "Advanced" },
+      ],
     },
     {
       title: "Backend & RESTful APIs",
       icon: FaServer,
-      color: "from-emerald-500/20 to-teal-500/20",
-      accent: "text-emerald-400",
-      borderColor: "hover:border-emerald-500/40",
+      color: "from-purple-500/15 to-fuchsia-500/15",
+      accent: "text-purple-700",
+      borderColor: "hover:border-purple-300",
       description: "Designing secure server logic, auth workflows, and REST services.",
       skills: [
-        { name: "Node.js", icon: FaNode, color: "#6DB33F", level: "Proficient" },
-        { name: "Express.js", icon: SiExpress, color: "#ffffff", level: "Proficient" },
-        { name: "PHP", icon: SiPhp, color: "#777BB4", level: "Proficient" },
-        { name: "RESTful APIs", icon: FaCode, color: "#FF6B6B", level: "Advanced" },
-        { name: "Auth & Sessions", icon: FaTools, color: "#10B981", level: "Proficient" }
-      ]
+        { name: "Node.js", icon: FaNode, color: "#16A34A", level: "Proficient" },
+        { name: "Express.js", icon: SiExpress, color: "#0F172A", level: "Proficient" },
+        { name: "PHP", icon: SiPhp, color: "#6D28D9", level: "Proficient" },
+        { name: "RESTful APIs", icon: FaCode, color: "#E11D48", level: "Advanced" },
+        { name: "Auth & Sessions", icon: FaTools, color: "#059669", level: "Proficient" },
+      ],
     },
     {
       title: "Databases & Architecture",
       icon: FaDatabase,
-      color: "from-indigo-500/20 to-cyan-500/20",
-      accent: "text-indigo-400",
-      borderColor: "hover:border-indigo-500/40",
+      color: "from-indigo-500/15 to-violet-500/15",
+      accent: "text-indigo-700",
+      borderColor: "hover:border-indigo-300",
       description: "Relational schema design, query optimization, and NoSQL stores.",
       skills: [
-        { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1", level: "Proficient" },
-        { name: "MySQL", icon: SiMysql, color: "#4479A1", level: "Advanced" },
-        { name: "MongoDB", icon: SiMongodb, color: "#47A248", level: "Proficient" },
-        { name: "Schema Design", icon: FaDatabase, color: "#F59E0B", level: "Advanced" }
-      ]
+        { name: "PostgreSQL", icon: SiPostgresql, color: "#2563EB", level: "Proficient" },
+        { name: "MySQL", icon: SiMysql, color: "#0284C7", level: "Advanced" },
+        { name: "MongoDB", icon: SiMongodb, color: "#16A34A", level: "Proficient" },
+        { name: "Schema Design", icon: FaDatabase, color: "#D97706", level: "Advanced" },
+      ],
     },
     {
       title: "Cloud, Hosting & Tools",
       icon: FaTools,
-      color: "from-purple-500/20 to-pink-500/20",
-      accent: "text-purple-400",
-      borderColor: "hover:border-purple-500/40",
+      color: "from-fuchsia-500/15 to-purple-500/15",
+      accent: "text-fuchsia-700",
+      borderColor: "hover:border-fuchsia-300",
       description: "Continuous deployments, server administration, and version control.",
       skills: [
         { name: "Hostinger cPanel", icon: SiHostinger, color: "#673DE6", level: "Production" },
-        { name: "Render", icon: SiRender, color: "#46E3B7", level: "Production" },
-        { name: "Netlify", icon: SiNetlify, color: "#00C7B7", level: "Production" },
-        { name: "Git", icon: SiGit, color: "#F05032", level: "Advanced" },
-        { name: "GitHub", icon: SiGithub, color: "#ffffff", level: "Advanced" },
-        { name: "Postman", icon: SiPostman, color: "#FF6C37", level: "Proficient" },
-        { name: "VS Code", icon: VscVscode, color: "#007ACC", level: "Expert" }
-      ]
-    }
+        { name: "Render", icon: SiRender, color: "#0D9488", level: "Production" },
+        { name: "Netlify", icon: SiNetlify, color: "#0891B2", level: "Production" },
+        { name: "Git", icon: SiGit, color: "#EA580C", level: "Advanced" },
+        { name: "GitHub", icon: SiGithub, color: "#0F172A", level: "Advanced" },
+        { name: "Postman", icon: SiPostman, color: "#EA580C", level: "Proficient" },
+        { name: "VS Code", icon: VscVscode, color: "#0284C7", level: "Expert" },
+      ],
+    },
   ];
 
   return (
     <>
       <SEOHead {...SEO_CONFIGS.techStack} />
 
-      <section className="section-padding py-24 relative overflow-hidden">
-        {/* Subtle background glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[150px] pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+      <section className="section-padding py-14 sm:py-24 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 relative z-10">
           {/* Section Header */}
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-16"
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-violet-700 text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
               <HiSparkles />
-              <span>Skills & Technologies</span>
+              <span>Skills &amp; Technologies</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
               Technical{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                 Expertise
               </span>
             </h2>
-            <p className="text-neutral-400 text-base md:text-lg max-w-2xl mx-auto mt-3">
+            <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto mt-3">
               Production-tested tech stack powering scalable healthcare portals, SaaS ERPs, and cloud applications.
             </p>
           </motion.div>
 
-          {/* Skill Bento Grid (4 Categories) */}
+          {/* 3D Skill Bento Grid (4 Categories) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {skillCategories.map((cat, idx) => (
               <motion.div
                 key={cat.title}
-                className={`p-6 md:p-8 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 ${cat.borderColor} backdrop-blur-xl transition-all duration-300 flex flex-col justify-between group`}
+                className={`p-6 md:p-8 rounded-3xl glass-3d-card ${cat.borderColor} hover:-translate-y-1 flex flex-col justify-between group`}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -135,14 +132,16 @@ function TechStack() {
                 <div>
                   {/* Category Header */}
                   <div className="flex items-center gap-3 mb-4">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cat.color} border border-neutral-800 flex items-center justify-center ${cat.accent} text-xl group-hover:scale-110 transition-transform`}>
+                    <div
+                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.color} border border-purple-100 flex items-center justify-center ${cat.accent} text-xl group-hover:scale-110 transition-transform`}
+                    >
                       <cat.icon />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-violet-700 transition-colors">
                         {cat.title}
                       </h3>
-                      <p className="text-xs text-neutral-400">{cat.description}</p>
+                      <p className="text-xs text-slate-500">{cat.description}</p>
                     </div>
                   </div>
 
@@ -151,16 +150,16 @@ function TechStack() {
                     {cat.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="p-3 rounded-xl bg-neutral-950/70 border border-neutral-800/80 hover:border-cyan-500/40 hover:bg-neutral-800/60 transition-all duration-200 flex flex-col items-center justify-center text-center group/item"
+                        className="p-3 rounded-2xl bg-purple-50/50 border border-purple-100 hover:border-violet-300 hover:bg-white hover:shadow-md hover:shadow-purple-500/10 transition-all duration-200 flex flex-col items-center justify-center text-center group/item"
                       >
                         <skill.icon
                           className="text-2xl mb-1.5 transition-transform group-hover/item:scale-110"
                           style={{ color: skill.color }}
                         />
-                        <span className="text-xs font-semibold text-neutral-200 line-clamp-1">
+                        <span className="text-xs font-semibold text-slate-800 line-clamp-1">
                           {skill.name}
                         </span>
-                        <span className="text-[10px] text-neutral-400 font-mono mt-0.5">
+                        <span className="text-[10px] text-slate-500 font-mono mt-0.5">
                           {skill.level}
                         </span>
                       </div>
@@ -168,9 +167,9 @@ function TechStack() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
+                <div className="mt-6 pt-4 border-t border-purple-100 flex items-center justify-between text-xs text-slate-500">
                   <span>Stack Coverage</span>
-                  <span className={`font-mono font-medium ${cat.accent}`}>
+                  <span className={`font-mono font-semibold ${cat.accent}`}>
                     {cat.skills.length} Core Technologies
                   </span>
                 </div>

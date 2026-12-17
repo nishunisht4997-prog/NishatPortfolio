@@ -16,6 +16,7 @@ import Home from "./components/Home/Home";
 // Lazy load everything else
 const About = lazy(() => import("./components/About/About"));
 const Projects = lazy(() => import("./components/Projects/Projects"));
+const Services = lazy(() => import("./components/Services/Services"));
 const Resume = lazy(() => import("./components/Resume/Resume"));
 const TechStack = lazy(() => import("./components/TechStack/TechStack"));
 const Contact = lazy(() => import("./components/Contact/Contact"));
@@ -23,6 +24,15 @@ const Contact = lazy(() => import("./components/Contact/Contact"));
 function App() {
   const [loading, setLoading] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState("");
+
+  const handleSelectPackage = (packageLabel) => {
+    setSelectedPackage(packageLabel);
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      window.scrollTo({ top: contactEl.offsetTop - 80, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     // Detect mobile device
@@ -58,8 +68,8 @@ function App() {
   const FastFallback = ({ message = "Loading..." }) => (
     <div className="py-4 flex items-center justify-center min-h-[30vh]">
       <div className="text-center">
-        <div className="w-4 h-4 border border-neutral-700 border-t-amber-500 rounded-full animate-spin mx-auto mb-1"></div>
-        <p className="text-neutral-500 text-xs">{message}</p>
+        <div className="w-5 h-5 border-2 border-purple-200 border-t-violet-600 rounded-full animate-spin mx-auto mb-1"></div>
+        <p className="text-slate-500 text-xs">{message}</p>
       </div>
     </div>
   );
@@ -68,33 +78,28 @@ function App() {
     <ErrorBoundary fallbackMessage="Something went wrong. Please refresh the page.">
       <Router>
         <div className="App min-h-screen relative">
-          {/* Global Background - Rich Dark Cyber Theme */}
-          <div className="fixed inset-0 bg-[#07080b]">
-            {/* Elegant Background decoration */}
+          {/* Global Background - 3D Purple & White Lavender Canvas */}
+          <div className="fixed inset-0 bg-[#faf8ff]">
             <div className="absolute inset-0 w-full h-full">
-              {/* Subtle radial gradient for depth */}
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(6,182,212,0.08),transparent)]"></div>
+              {/* Soft radial purple glow at top */}
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_65%_at_50%_-15%,rgba(124,58,237,0.12),transparent)]"></div>
 
-              {/* Subtle ambient light - cool cyber tones */}
-              <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-cyan-500/[0.025] rounded-full blur-[140px]"></div>
-              <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/[0.02] rounded-full blur-[130px]"></div>
-
-              {/* Very subtle grid pattern */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:80px_80px]"></div>
-
-              {/* Noise texture for premium feel */}
+              {/* Ambient lavender & amethyst glows (pure radial-gradient, zero blur lag) */}
               <div
-                className="absolute inset-0 opacity-[0.015]"
+                className="absolute inset-0 pointer-events-none"
                 style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E\")",
+                  background:
+                    "radial-gradient(circle at 25% 15%, rgba(139,92,246,0.08), transparent 45%), radial-gradient(circle at 75% 85%, rgba(168,85,247,0.08), transparent 45%)",
                 }}
               ></div>
+
+              {/* Crisp subtle lavender grid */}
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(124,58,237,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(124,58,237,0.035)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
             </div>
           </div>
 
           {/* Content with relative positioning */}
-          <div className="relative z-10 text-neutral-100">
+          <div className="relative z-10 text-slate-900">
             {loading ? (
               isMobile ? (
                 <MobilePreloader />
@@ -104,7 +109,7 @@ function App() {
             ) : (
               <>
                 <Navbar />
-                <main className="relative">
+                <main className="relative pb-20 lg:pb-0">
                   <ScrollToTop />
                   <ErrorBoundary fallbackMessage="There was an error loading the page content.">
                     <Routes>
@@ -147,6 +152,22 @@ function App() {
                                 }
                               >
                                 <Projects />
+                              </Suspense>
+                            </MobileSafeSection>
+
+                            {/* Freelance Services & Pricing section */}
+                            <MobileSafeSection
+                              id="services"
+                              fallback={
+                                <FastFallback message="Loading services & pricing..." />
+                              }
+                            >
+                              <Suspense
+                                fallback={
+                                  <FastFallback message="Loading services & pricing..." />
+                                }
+                              >
+                                <Services onSelectPackage={handleSelectPackage} />
                               </Suspense>
                             </MobileSafeSection>
 
@@ -194,7 +215,7 @@ function App() {
                                   <FastFallback message="Loading contact..." />
                                 }
                               >
-                                <Contact />
+                                <Contact selectedPackage={selectedPackage} />
                               </Suspense>
                             </MobileSafeSection>
                           </>

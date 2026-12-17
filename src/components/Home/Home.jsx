@@ -1,50 +1,38 @@
-import { useEffect, useRef, useState } from "react";
-import TypeWriter from "./TypeWriter";
+import { useEffect, useRef } from "react";
 import ThreeBackground from "./ThreeBackground";
-import { FaArrowRight, FaLinkedin, FaFileDownload, FaCode, FaRocket, FaShieldAlt } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
+import PurpleCrystal3D from "./PurpleCrystal3D";
+import { FaArrowRight, FaBriefcase, FaFileDownload, FaStar } from "react-icons/fa";
 import gsap from "gsap";
 
 function Home() {
   const heroRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-
     const ctx = gsap.context(() => {
-      // Cinematic staggered entrance with scale and blur
       gsap.fromTo(
         ".gsap-hero-elem",
-        {
-          y: 40,
-          opacity: 0,
-          scale: 0.98,
-        },
+        { y: 28, opacity: 0, scale: 0.98 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 1.0,
-          stagger: 0.14,
+          duration: 0.85,
+          stagger: 0.1,
           ease: "power3.out",
         }
       );
 
-      // Subtle breathing glow animation
-      gsap.to(".hero-glow-orb", {
-        scale: 1.25,
-        opacity: 0.35,
-        duration: 4.5,
+      gsap.to(".hero-float-left", {
+        y: -8,
+        duration: 3.2,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
       });
 
-      // Cinematic floating badge motion
-      gsap.to(".hero-floating-pill", {
-        y: -5,
-        duration: 2.2,
+      gsap.to(".hero-float-right", {
+        y: 8,
+        duration: 3.6,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
@@ -65,130 +53,142 @@ function Home() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[92vh] flex items-center justify-center section-padding pt-32 pb-20 overflow-hidden"
+      className="relative min-h-[88vh] flex items-center justify-center section-padding pt-28 pb-16 overflow-hidden"
     >
-      {/* Three.js Interactive 3D Background */}
+      {/* Silky Translucent 3D Purple Glass Ribbons */}
       <ThreeBackground />
 
-      {/* Cyber Ambient Glowing Orbs */}
-      <div className="hero-glow-orb absolute top-1/4 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-cyan-500/10 via-emerald-500/10 to-transparent rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/4 w-[350px] h-[350px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* Subtle Soft Lavender Radial Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[340px] bg-purple-300/15 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Cinematic Ambient Light Sweep */}
-      <div className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80 pointer-events-none">
-        <div className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-cyan-500/20 via-teal-500/10 to-emerald-500/15 opacity-40 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto text-center px-4">
-        {/* Availability Pill */}
-        <div className="gsap-hero-elem hero-floating-pill flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-neutral-900/80 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-500/5">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs md:text-sm font-medium text-emerald-300 tracking-wide">
-              Available for Full-Stack Opportunities & Freelance
-            </span>
-            <HiSparkles className="text-emerald-400 text-sm ml-0.5" />
-          </div>
-        </div>
-
-        {/* Main Headline */}
-        <div className="gsap-hero-elem space-y-3 mb-6">
-          <p className="text-neutral-400 text-sm md:text-base font-mono tracking-wider uppercase">
-            Full-Stack Web Developer & Engineer
-          </p>
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-none">
-            Nishat{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-              Anjum
-            </span>
-          </h1>
-        </div>
-
-        {/* Dynamic TypeWriter Subheading */}
-        <div className="gsap-hero-elem mb-6">
-          <div className="inline-flex items-center gap-2 text-xl md:text-3xl font-semibold text-neutral-200">
-            <span className="text-cyan-400 font-mono">&gt;</span>
-            <TypeWriter
-              texts={[
-                "Full-Stack Web Developer",
-                "Healthcare & Clinical Platforms",
-                "Next.js & React Applications",
-                "PHP & MySQL Backend Architecture",
-                "Cloud Deployments on Render & Netlify"
-              ]}
-              delay={isMobile ? 90 : 70}
-              deleteDelay={isMobile ? 40 : 25}
-            />
-          </div>
-        </div>
-
-        {/* Impact Subtitle */}
-        <p className="gsap-hero-elem text-neutral-300 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-10">
-          Crafting modern, high-performance web applications with production-grade architecture. 
-          Specializing in responsive frontends with <span className="text-cyan-400 font-medium">React.js & Next.js</span>, and robust backend systems powered by <span className="text-emerald-400 font-medium">PHP, Node.js & MySQL</span>.
-        </p>
-
-        {/* CTA Action Buttons */}
-        <div className="gsap-hero-elem flex flex-wrap justify-center items-center gap-4 mb-14">
-          <button
-            onClick={() => handleScrollTo("projects")}
-            className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-xl font-semibold text-neutral-950 bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 hover:opacity-95 shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
-          >
-            <span>Explore Featured Projects</span>
-            <FaArrowRight className="text-sm group-hover:translate-x-1 transition-transform" />
-          </button>
-
-          <a
-            href="/documents/Nishat Anjum Resume.pdf"
-            download="Nishat Anjum Resume.pdf"
-            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl font-medium text-neutral-200 bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/80 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300 hover:scale-[1.02]"
-          >
-            <FaFileDownload className="text-cyan-400" />
-            <span>Download CV</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/nishat-anjum-a10668206"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-xl text-neutral-300 hover:text-cyan-400 bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/80 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300 hover:scale-105"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin className="text-xl" />
-          </a>
-        </div>
-
-        {/* Quick Credibility Stats Ribbon */}
-        <div className="gsap-hero-elem grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-4 border-t border-neutral-800/80">
-          <div className="p-3.5 rounded-xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-              Full-Stack
+      <div className="relative z-10 max-w-6xl w-full mx-auto px-4">
+        <div className="relative flex flex-col items-center justify-center text-center">
+          {/* LEFT FLOATING 3D FROSTED-GLASS CARD (Option 1 Exact Layout) */}
+          <div className="gsap-hero-elem hero-float-left hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-52 p-4 rounded-2xl bg-white/80 backdrop-blur-xl border border-purple-100/90 shadow-[0_20px_45px_-12px_rgba(124,58,237,0.2)] text-left">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-2xl font-extrabold text-slate-900">5 Live</span>
+              <span className="w-3 h-3 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
             </div>
-            <div className="text-xs text-neutral-400 font-medium mt-0.5">Web Developer & Engineer</div>
+            <p className="text-[11px] text-slate-500 font-medium mb-2.5">
+              Production Platforms
+            </p>
+            {/* Sleek Purple Sparkline Curve */}
+            <svg viewBox="0 0 140 36" className="w-full h-8 mb-2 overflow-visible">
+              <defs>
+                <linearGradient id="purpleWaveGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#a855f7" />
+                  <stop offset="100%" stopColor="#6d28d9" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 2 28 Q 28 24, 46 16 T 90 18 T 138 6"
+                fill="none"
+                stroke="url(#purpleWaveGrad)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <circle cx="138" cy="6" r="3" fill="#7c3aed" />
+            </svg>
+            <div className="text-[10px] font-mono text-violet-700 font-semibold">
+              Active • geinca.com &amp; +4
+            </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-              Frontend
+          {/* RIGHT FLOATING 3D FROSTED-GLASS CARD + TECH PILLS (Option 1 Exact Layout) */}
+          <div className="gsap-hero-elem hero-float-right hidden lg:flex flex-col items-end gap-3 absolute right-0 top-1/2 -translate-y-1/2">
+            <div className="w-56 p-4 rounded-2xl bg-white/80 backdrop-blur-xl border border-purple-100/90 shadow-[0_20px_45px_-12px_rgba(124,58,237,0.2)] text-left">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-xl font-extrabold text-slate-900">Full-Stack</span>
+                <FaStar className="text-violet-600 text-sm" />
+              </div>
+              <p className="text-[11px] text-slate-500 font-medium mb-2.5">
+                Geinca Tech • Freelance
+              </p>
+              <div className="pt-2 border-t border-purple-100 text-[11px] font-semibold text-violet-700">
+                Available for Client Projects
+              </div>
             </div>
-            <div className="text-xs text-neutral-400 font-medium mt-0.5">React.js • Next.js • Tailwind</div>
+
+            {/* Floating Frosted-Glass Tech Pills */}
+            <div className="grid grid-cols-2 gap-2">
+              {["React.js", "Next.js", "Node.js", "PHP & MySQL"].map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 rounded-xl bg-white/85 backdrop-blur-md border border-purple-100 shadow-sm text-[11px] font-semibold text-slate-700 text-center"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-              Backend
+          {/* CENTER HERO CONTENT (Option 1 Exact Composition) */}
+          <div className="max-w-2xl mx-auto">
+            {/* 3D Faceted Purple Crystal Above Headline */}
+            <div className="gsap-hero-elem mb-2">
+              <PurpleCrystal3D />
             </div>
-            <div className="text-xs text-neutral-400 font-medium mt-0.5">PHP • Node.js • MySQL • APIs</div>
-          </div>
 
-          <div className="p-3.5 rounded-xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-              MCA
+            {/* Subtle Dual-Status Pill */}
+            <div className="gsap-hero-elem flex justify-center mb-4">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50/90 border border-purple-200/80 text-violet-700 text-[11px] font-semibold tracking-wide shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-violet-600 animate-pulse" />
+                Full-Stack Developer @ Geinca Tech • Open for Freelance
+              </span>
             </div>
-            <div className="text-xs text-neutral-400 font-medium mt-0.5">Computer Applications Scholar</div>
+
+            {/* Crisp Headline */}
+            <h1 className="gsap-hero-elem text-3xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-4">
+              Nishat Anjum – Full-Stack{" "}
+              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                Developer &amp; Freelancer
+              </span>
+            </h1>
+
+            {/* Clean Concise Subtitle */}
+            <p className="gsap-hero-elem text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-8">
+              Building high-performance, scalable websites, web applications, and bespoke custom software solutions for businesses and global clients.
+            </p>
+
+            {/* Clean Pill CTA Buttons */}
+            <div className="gsap-hero-elem flex flex-wrap justify-center items-center gap-3">
+              <button
+                onClick={() => handleScrollTo("projects")}
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 shadow-[0_12px_28px_-6px_rgba(124,58,237,0.45)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>View Projects</span>
+                <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+              </button>
+
+              <button
+                onClick={() => handleScrollTo("services")}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-800 bg-white/90 hover:bg-purple-50 border border-purple-200 hover:border-violet-400 shadow-sm transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+              >
+                <FaBriefcase className="text-violet-600 text-xs" />
+                <span>Freelance &amp; Pricing</span>
+              </button>
+
+              <a
+                href="/documents/Nishat Anjum Resume.pdf"
+                download="Nishat Anjum Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-slate-700 bg-white/80 hover:bg-white border border-purple-100 hover:border-purple-300 shadow-xs transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <FaFileDownload className="text-violet-600 text-xs" />
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            {/* Mobile-only compact floating summary cards */}
+            <div className="gsap-hero-elem grid grid-cols-2 gap-3 mt-8 lg:hidden">
+              <div className="p-3.5 rounded-2xl bg-white/85 border border-purple-100 shadow-sm text-left">
+                <div className="text-lg font-extrabold text-slate-900">5 Live</div>
+                <div className="text-[11px] text-slate-500">Production Platforms</div>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-white/85 border border-purple-100 shadow-sm text-left">
+                <div className="text-lg font-extrabold text-violet-700">Full-Stack</div>
+                <div className="text-[11px] text-slate-500">Geinca Tech &amp; Freelance</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

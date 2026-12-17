@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Elegant Dark Theme - Rich Black with Warm Accents */
-  --foreground-rgb: 250, 250, 250; /* Pure white text */
-  --background-start-rgb: 10, 10, 12; /* Rich black */
-  --background-end-rgb: 5, 5, 8; /* Deep black */
+  /* 3D Purple & White Theme - Crisp White with Royal Violet Accents */
+  --foreground-rgb: 15, 23, 42; /* Slate 900 */
+  --background-start-rgb: 255, 255, 255; /* Pure White */
+  --background-end-rgb: 248, 246, 255; /* Soft Lavender White */
   
-  /* Accent Colors - Warm Gold/Amber tones */
-  --accent-primary: 234, 179, 8; /* amber-500 */
-  --accent-secondary: 251, 191, 36; /* amber-400 */
-  --accent-tertiary: 245, 158, 11; /* amber-500 darker */
+  /* Accent Colors - Royal Purple & Amethyst */
+  --accent-primary: 124, 58, 237; /* violet-600 #7C3AED */
+  --accent-secondary: 147, 51, 234; /* purple-600 #9333EA */
+  --accent-tertiary: 109, 40, 217; /* violet-700 #6D28D9 */
   
   /* Neutral tones */
-  --neutral-100: 250, 250, 250;
-  --neutral-200: 229, 229, 229;
-  --neutral-300: 163, 163, 163;
-  --neutral-400: 115, 115, 115;
-  --neutral-500: 82, 82, 82;
-  --neutral-600: 64, 64, 64;
-  --neutral-700: 38, 38, 38;
-  --neutral-800: 23, 23, 23;
-  --neutral-900: 14, 14, 14;
+  --neutral-100: 248, 250, 252;
+  --neutral-200: 226, 232, 240;
+  --neutral-300: 203, 213, 225;
+  --neutral-400: 148, 163, 184;
+  --neutral-500: 100, 116, 139;
+  --neutral-600: 71, 85, 105;
+  --neutral-700: 51, 65, 85;
+  --neutral-800: 30, 41, 59;
+  --neutral-900: 15, 23, 42;
 }
 
 html {
@@ -74,65 +74,65 @@ body {
 
 @layer base {
   body {
-    @apply font-sans antialiased;
+    @apply font-sans antialiased bg-white text-slate-900;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply text-neutral-50;
-  }
-  
-  p, span {
-    @apply text-neutral-300;
+    @apply text-slate-900;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply px-4 sm:px-6 md:px-8;
+    @apply px-3.5 sm:px-6 md:px-8;
   }
 
   .btn-primary {
-    @apply px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-900 rounded-xl transition-all shadow-lg hover:shadow-2xl hover:shadow-amber-500/20 duration-300 transform hover:scale-105 font-semibold;
+    @apply px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-purple-500 text-white rounded-2xl transition-all shadow-lg shadow-purple-500/25 hover:shadow-2xl hover:shadow-purple-600/30 duration-300 transform hover:-translate-y-0.5 active:scale-[0.98] font-semibold;
   }
 
   .btn-outline {
-    @apply px-6 py-3 border border-neutral-700 text-neutral-200 hover:bg-neutral-800 hover:border-amber-500/50 hover:text-amber-400 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm;
+    @apply px-5 py-2.5 sm:px-6 sm:py-3 border border-purple-200 bg-white/95 sm:bg-white/80 text-slate-800 hover:bg-purple-50 hover:border-purple-400 hover:text-purple-700 rounded-2xl transition-all duration-300 font-medium sm:backdrop-blur-md shadow-sm active:scale-[0.98];
   }
 
   .card {
-    @apply bg-neutral-900/80 backdrop-blur-sm p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-neutral-800 hover:border-neutral-700;
+    @apply bg-white/95 sm:bg-white/85 sm:backdrop-blur-xl p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-[0_14px_35px_-12px_rgba(124,58,237,0.12)] sm:shadow-[0_20px_50px_-12px_rgba(124,58,237,0.12)] hover:shadow-[0_25px_60px_-12px_rgba(124,58,237,0.22)] transition-all duration-300 border border-purple-100/80 hover:border-purple-300/80;
+  }
+
+  .glass-3d-card {
+    @apply bg-white/80 backdrop-blur-xl border border-purple-100/90 shadow-[0_18px_40px_-15px_rgba(109,40,217,0.14),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_28px_60px_-15px_rgba(124,58,237,0.24)] transition-all duration-300;
   }
 
   .gradient-text {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200;
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600;
   }
 
   .gradient-text-alt {
-    @apply text-transparent bg-clip-text bg-gradient-to-br from-neutral-100 via-neutral-300 to-neutral-500;
+    @apply text-transparent bg-clip-text bg-gradient-to-br from-slate-900 via-purple-900 to-violet-700;
   }
 
   .text-primary {
-    @apply text-neutral-50;
+    @apply text-slate-900;
   }
 
   .text-secondary {
-    @apply text-neutral-300;
+    @apply text-slate-600;
   }
 
   .text-muted {
-    @apply text-neutral-500;
+    @apply text-slate-500;
   }
 
   .glass-effect {
-    @apply bg-neutral-900/60 backdrop-blur-md border border-neutral-800/80;
+    @apply bg-white/75 backdrop-blur-xl border border-purple-100/80 shadow-lg shadow-purple-500/5;
   }
 
   .neon-glow {
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.15), 0 0 40px rgba(234, 179, 8, 0.05);
+    box-shadow: 0 12px 35px -5px rgba(124, 58, 237, 0.2), 0 4px 15px -3px rgba(168, 85, 247, 0.12);
   }
 
   .cinematic-glow {
-    box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.18), 0 0 15px -3px rgba(16, 185, 129, 0.12);
+    box-shadow: 0 20px 50px -10px rgba(124, 58, 237, 0.22), 0 8px 20px -6px rgba(147, 51, 234, 0.14);
   }
 
   /* Shimmer animation for skeletons */
@@ -275,4 +275,42 @@ body {
 
 .animate-pulse-slow {
   animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Smooth horizontal scroll without visible scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* GPU-friendly diamond-cut faceted card shape */
+.diamond-cut {
+  clip-path: polygon(
+    22px 0%,
+    calc(100% - 22px) 0%,
+    100% 22px,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    22px 100%,
+    0% calc(100% - 22px),
+    0% 22px
+  );
+}
+
+.diamond-cut-sm {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
 }

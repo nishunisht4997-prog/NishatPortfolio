@@ -180,5 +180,80 @@
     "category": "fullstack",
     "demoUrl": "https://rajresidencykoraput.in/",
     "featured": true
+  },
+  {
+    "id": 13,
+    "title": "Rojalin Makeover & Academy",
+    "description": "Luxury bridal makeup, salon & beauty academy platform featuring service packages, makeover gallery, academy courses, and appointment booking.",
+    "image": "/projects/rojalin-makeover.jpg",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "Responsive UI",
+      "Netlify"
+    ],
+    "category": "frontend",
+    "demoUrl": "https://rojalin-makeover-nishat.netlify.app/",
+    "featured": false
+  },
+  {
+    "id": 14,
+    "title": "Dr. Rajesh Sharma – Medical Clinic Portal",
+    "description": "Personalized healthcare & cardiology consultation portal featuring doctor qualifications, 1-on-1 patient care workflows, gallery, and appointment booking.",
+    "image": "/projects/doctor-portal.jpg",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "Netlify"
+    ],
+    "category": "healthcare",
+    "demoUrl": "https://doctor-website-by-nishat.netlify.app/",
+    "featured": false
+  },
+  {
+    "id": 15,
+    "title": "Book My Digital (GlobXpert Services)",
+    "description": "Home appliance & chimney repair service booking platform featuring instant callback request forms, WhatsApp/call integration, and service catalogs.",
+    "image": "/projects/book-my-digital.jpg",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "Netlify"
+    ],
+    "category": "frontend",
+    "demoUrl": "https://book-my-digital-ac7eda.netlify.app/",
+    "featured": false
+  },
+  {
+    "id": 16,
+    "title": "Golden Sand Resort Baleshwar",
+    "description": "Luxury coastal resort & villa booking platform at Parikhi Sea Beach, Balasore, featuring live check-in availability search, dining, and room packages.",
+    "image": "/projects/golden-sand-resort.jpg",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "Responsive UI",
+      "Netlify"
+    ],
+    "category": "frontend",
+    "demoUrl": "https://golden-sand-resort-baleshwar.netlify.app/",
+    "featured": false
+  },
+  {
+    "id": 17,
+    "title": "CrownVenue – Event & Banquet Portal",
+    "description": "Luxury event & wedding venue discovery platform featuring location/event search filters, verified vendor listings, gallery, and booking workflows.",
+    "image": "/projects/crown-venue.jpg",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "Netlify"
+    ],
+    "category": "frontend",
+    "demoUrl": "https://crown-venue-frontend.netlify.app/",
+    "featured": false
   }
 ]

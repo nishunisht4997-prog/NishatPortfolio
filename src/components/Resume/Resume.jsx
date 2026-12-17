@@ -7,7 +7,7 @@ import {
   FaCertificate,
   FaAward,
   FaCalendarAlt,
-  FaMapMarkerAlt
+  FaMapMarkerAlt,
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 import SEOHead from "../SEO/SEOHead";
@@ -28,11 +28,11 @@ function Resume() {
   const experiences = useMemo(
     () => [
       {
-        title: "Web Developer",
+        title: "Full-Stack Web Developer",
         company: "Geinca Futuristic Tech",
-        period: "Aug 2026 – Present",
+        period: "Nov 2026 – Present",
         location: "Bhubaneswar, Odisha, India",
-        type: "Full-Time / Contract",
+        type: "Full-Time",
         tags: [
           "React.js",
           "Node.js",
@@ -41,12 +41,31 @@ function Resume() {
           "MongoDB",
           "Three.js",
           "Tailwind CSS",
-          "JavaScript"
+          "JavaScript",
+        ],
+        achievements: [
+          "Leading end-to-end full-stack development of scalable client portals, SaaS applications, and interactive 3D web experiences using React.js, Node.js, MongoDB, and Three.js.",
+          "Architecting RESTful APIs, role-based admin dashboards, and optimized MySQL & MongoDB database schemas.",
+          "Managing production cloud deployments, SSL configurations, and performance optimization across client platforms.",
+        ],
+      },
+      {
+        title: "Web Developer",
+        company: "Geinca Futuristic Tech",
+        period: "Aug 2026 – Oct 2026",
+        location: "Bhubaneswar, Odisha, India",
+        type: "Full-Time",
+        tags: [
+          "PHP",
+          "HTML5/CSS3",
+          "JavaScript",
+          "MySQL",
+          "Tailwind CSS",
+          "Hostinger cPanel",
         ],
         achievements: [
           "Architected and engineered the official corporate web platform (geinca.com) using PHP, HTML5/CSS3, JavaScript, MySQL, and Tailwind CSS.",
-          "Developed high-performance client applications and portals utilizing React.js, Node.js, MongoDB, Three.js, and modern full-stack workflows.",
-          "Implemented secure server-side logic, consultation booking workflows, and optimized relational MySQL and MongoDB database schemas.",
+          "Implemented secure server-side logic, consultation booking workflows, and relational MySQL database operations.",
           "Managed domain mapping, SSL configuration, and production web deployments via Hostinger cPanel server infrastructure.",
         ],
       },
@@ -134,93 +153,104 @@ function Resume() {
     <>
       <SEOHead {...SEO_CONFIGS.resume} />
 
-      <section className="section-padding py-24 relative overflow-hidden">
-        {/* Ambient lighting */}
-        <div className="absolute top-1/3 right-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-teal-500/5 rounded-full blur-[130px] pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
-
+      <section className="section-padding py-14 sm:py-24 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 relative z-10">
           {/* ================= HEADER ================= */}
           <motion.div
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-16"
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-violet-700 text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
               <HiSparkles />
-              <span>Career & Background</span>
+              <span>Career &amp; Background</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-              Work Experience &{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+              Work Experience &amp;{" "}
+              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                 Education
               </span>
             </h2>
-            <p className="text-neutral-400 text-base md:text-lg max-w-2xl mx-auto mt-3">
-              A timeline of engineering client portals, industrial internships, and academic excellence.
+            <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto mt-3">
+              Professional engineering timeline, full-stack progression, academic milestones, and industrial training.
             </p>
           </motion.div>
 
-          {/* ================= TIMELINE: EXPERIENCE ================= */}
-          <div className="mb-24">
-            <div className="relative pl-6 md:pl-8 border-l-2 border-cyan-500/30 space-y-12">
+          {/* ================= WORK EXPERIENCE TIMELINE ================= */}
+          <div className="mb-20">
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-purple-100 border border-purple-200 flex items-center justify-center text-violet-700 shadow-sm">
+                  <FaBriefcase className="text-lg" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-slate-900">
+                    Professional Experience
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Full-time engineering &amp; industrial internships
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative pl-6 md:pl-8 border-l-2 border-purple-200 space-y-8">
               {experiences.map((exp, index) => (
                 <motion.div
-                  key={index}
+                  key={`${exp.company}-${exp.title}`}
                   className="relative group"
                   initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
-                  {/* Glowing Node Dot on Timeline */}
-                  <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-neutral-950 border-2 border-cyan-400 group-hover:scale-125 group-hover:bg-cyan-400 transition-all shadow-md shadow-cyan-500/50" />
+                  {/* Glowing Purple Node Dot on Timeline */}
+                  <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-violet-600 group-hover:scale-125 group-hover:bg-violet-600 transition-all shadow-md shadow-purple-500/40" />
 
-                  {/* Card Content - Compact on Mobile */}
-                  <div className="p-4 sm:p-6 md:p-8 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 hover:border-cyan-500/40 backdrop-blur-xl transition-all duration-300">
+                  {/* 3D Card Content */}
+                  <div className="p-5 sm:p-6 md:p-8 rounded-3xl glass-3d-card hover:-translate-y-0.5">
                     <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-4">
                       <div>
-                        <span className="text-[10px] sm:text-xs font-mono px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 uppercase tracking-wider">
+                        <span className="text-[10px] sm:text-xs font-mono font-semibold px-2.5 py-0.5 rounded-md bg-purple-50 text-violet-700 border border-purple-200 uppercase tracking-wider">
                           {exp.type}
                         </span>
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mt-1.5 sm:mt-2 group-hover:text-cyan-400 transition-colors">
+                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 mt-1.5 sm:mt-2 group-hover:text-violet-700 transition-colors">
                           {exp.title}
                         </h3>
-                        <p className="text-sm sm:text-base font-semibold text-emerald-400 mt-0.5">
+                        <p className="text-sm sm:text-base font-semibold text-purple-700 mt-0.5">
                           {exp.company}
                         </p>
                       </div>
 
-                      <div className="text-[11px] sm:text-xs text-neutral-400 flex flex-col items-start sm:items-end gap-0.5 sm:gap-1 font-mono">
-                        <span className="flex items-center gap-1.5">
-                          <FaCalendarAlt className="text-cyan-400" />
+                      <div className="text-[11px] sm:text-xs text-slate-500 flex flex-col items-start sm:items-end gap-0.5 sm:gap-1 font-mono">
+                        <span className="flex items-center gap-1.5 text-slate-700 font-semibold">
+                          <FaCalendarAlt className="text-violet-600" />
                           {exp.period}
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <FaMapMarkerAlt className="text-cyan-400" />
+                          <FaMapMarkerAlt className="text-violet-600" />
                           {exp.location}
                         </span>
                       </div>
                     </div>
 
-                    <ul className="space-y-1.5 sm:space-y-2.5 mb-4 sm:mb-6 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                    <ul className="space-y-1.5 sm:space-y-2.5 mb-4 sm:mb-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {exp.achievements.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-violet-600 mt-1.5 flex-shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
 
                     {/* Tech Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-3 sm:pt-4 border-t border-neutral-800/80">
+                    <div className="flex flex-wrap gap-1.5 pt-3 sm:pt-4 border-t border-purple-100">
                       {exp.tags.map((tag, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 text-[10px] sm:text-xs font-medium rounded-md bg-neutral-800/70 text-neutral-300 border border-neutral-700/40"
+                          className="px-2.5 py-0.5 text-[10px] sm:text-xs font-medium rounded-md bg-purple-50/80 text-violet-800 border border-purple-100"
                         >
                           {tag}
                         </span>
@@ -234,16 +264,19 @@ function Resume() {
 
           {/* ================= EDUCATION & CERTIFICATIONS ================= */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
-
             {/* EDUCATION */}
             <div>
               <div className="flex items-center gap-2.5 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-violet-700">
                   <FaGraduationCap className="text-lg" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">Academic Journey</h3>
-                  <p className="text-xs text-neutral-400">Degrees & Qualifications</p>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Academic Journey
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Degrees &amp; Qualifications
+                  </p>
                 </div>
               </div>
 
@@ -251,22 +284,22 @@ function Resume() {
                 {education.map((edu, index) => (
                   <motion.div
                     key={index}
-                    className="p-4 sm:p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 hover:border-cyan-500/30 backdrop-blur-xl transition-all"
+                    className="p-5 sm:p-6 rounded-3xl glass-3d-card"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                   >
-                    <h4 className="text-base font-bold text-white mb-1">
+                    <h4 className="text-base font-bold text-slate-900 mb-1">
                       {edu.degree}
                     </h4>
-                    <p className="text-xs font-semibold text-emerald-400 mb-1">
+                    <p className="text-xs font-semibold text-violet-700 mb-1">
                       {edu.institution}
                     </p>
-                    <p className="text-xs text-neutral-400 font-mono mb-2">
+                    <p className="text-xs text-slate-500 font-mono mb-2">
                       {edu.period} • {edu.location}
                     </p>
-                    <p className="text-xs text-neutral-300 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {edu.details}
                     </p>
                   </motion.div>
@@ -277,12 +310,16 @@ function Resume() {
             {/* CERTIFICATIONS */}
             <div>
               <div className="flex items-center gap-2.5 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-violet-700">
                   <FaCertificate className="text-lg" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">Certifications & Training</h3>
-                  <p className="text-xs text-neutral-400">Verified Professional Skills</p>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Certifications &amp; Training
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Verified Professional Skills
+                  </p>
                 </div>
               </div>
 
@@ -290,58 +327,56 @@ function Resume() {
                 {certifications.map((cert, index) => (
                   <motion.div
                     key={index}
-                    className="p-4 sm:p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 hover:border-emerald-500/30 backdrop-blur-xl transition-all"
+                    className="p-5 sm:p-6 rounded-3xl glass-3d-card"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                   >
                     <div className="flex items-center gap-2 mb-2">
-                      <FaAward className="text-emerald-400 text-sm" />
-                      <h4 className="text-base font-bold text-white">
+                      <FaAward className="text-violet-600 text-sm" />
+                      <h4 className="text-base font-bold text-slate-900">
                         {cert.name}
                       </h4>
                     </div>
-                    <p className="text-xs text-neutral-400 font-mono mb-2">
+                    <p className="text-xs text-violet-700 font-mono font-semibold mb-2">
                       {cert.issuer} • {cert.year}
                     </p>
-                    <p className="text-xs text-neutral-300 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       {cert.details}
                     </p>
                   </motion.div>
                 ))}
               </div>
             </div>
-
           </div>
 
           {/* ================= RESUME DOWNLOAD BANNER ================= */}
           <motion.div
-            className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-neutral-900/90 via-neutral-900/90 to-neutral-950/90 border border-cyan-500/30 backdrop-blur-xl text-center relative overflow-hidden shadow-2xl shadow-cyan-500/5"
+            className="p-8 md:p-12 rounded-3xl bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-800 text-white text-center relative overflow-hidden shadow-[0_25px_60px_-15px_rgba(124,58,237,0.4)]"
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
             <div className="relative z-10 max-w-xl mx-auto">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-emerald-400 flex items-center justify-center text-neutral-950 text-2xl mx-auto mb-4 shadow-lg shadow-cyan-500/30">
+              <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center text-white text-2xl mx-auto mb-4 shadow-lg">
                 <FaFilePdf />
               </div>
               <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
                 Want to review the full resume?
               </h3>
-              <p className="text-neutral-400 text-sm leading-relaxed mb-6">
+              <p className="text-purple-100 text-sm leading-relaxed mb-6">
                 Download a clean, formatted PDF copy of my latest resume including technical skills, projects, and contact info.
               </p>
               <button
                 onClick={handleDownloadPDF}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-bold text-neutral-950 bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 hover:scale-105 shadow-lg shadow-cyan-500/25 transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-violet-900 bg-white hover:bg-purple-50 hover:scale-105 shadow-xl transition-all duration-300 cursor-pointer"
               >
                 <FaDownload className="text-sm" />
                 <span>Download Resume (PDF)</span>
               </button>
             </div>
           </motion.div>
-
         </div>
       </section>
     </>

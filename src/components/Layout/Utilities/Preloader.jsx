@@ -29,7 +29,7 @@ const Preloader = memo(function Preloader() {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0c]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#faf8ff]"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: isMobile ? 0.3 : 0.5 }}
@@ -37,8 +37,8 @@ const Preloader = memo(function Preloader() {
       {/* Subtle background glow */}
       {!isMobile && (
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-amber-600/5 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-violet-400/15 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-purple-400/15 rounded-full blur-3xl"></div>
         </div>
       )}
 
@@ -50,14 +50,14 @@ const Preloader = memo(function Preloader() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Terminal-like container */}
-          <div className="inline-block bg-neutral-900/80 border border-neutral-800 rounded-xl p-6 backdrop-blur-sm">
+          {/* Terminal-like 3D white glass container */}
+          <div className="inline-block bg-white/90 border border-purple-200/80 rounded-2xl p-6 backdrop-blur-xl shadow-[0_20px_50px_-15px_rgba(124,58,237,0.2)]">
             {/* Terminal header */}
-            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-neutral-800">
-              <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-              <span className="ml-3 text-neutral-500 text-xs font-mono">portfolio.js</span>
+            <div className="flex items-center gap-2 mb-4 pb-3 border-b border-purple-100">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-amber-400"></div>
+              <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
+              <span className="ml-3 text-slate-400 text-xs font-mono">portfolio.js</span>
             </div>
             
             {/* Code content */}
@@ -68,18 +68,18 @@ const Preloader = memo(function Preloader() {
               transition={{ delay: 0.3 }}
             >
               <div className="flex items-center gap-1 text-lg md:text-xl">
-                <span className="text-amber-400">const</span>
-                <span className="text-neutral-100"> developer</span>
-                <span className="text-neutral-500"> = </span>
+                <span className="text-violet-600 font-semibold">const</span>
+                <span className="text-slate-800"> developer</span>
+                <span className="text-slate-400"> = </span>
                 <motion.span 
-                  className="text-green-400"
+                  className="text-purple-600 font-semibold"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 }}
                 >
                   "Nishat"
                 </motion.span>
-                <span className="text-neutral-500">;</span>
+                <span className="text-slate-400">;</span>
               </div>
               
               <motion.div 
@@ -88,11 +88,11 @@ const Preloader = memo(function Preloader() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.9 }}
               >
-                <span className="text-amber-400">const</span>
-                <span className="text-neutral-100"> role</span>
-                <span className="text-neutral-500"> = </span>
-                <span className="text-green-400">"Full-Stack Dev"</span>
-                <span className="text-neutral-500">;</span>
+                <span className="text-violet-600 font-semibold">const</span>
+                <span className="text-slate-800"> role</span>
+                <span className="text-slate-400"> = </span>
+                <span className="text-indigo-600 font-semibold">"Full-Stack &amp; Freelance"</span>
+                <span className="text-slate-400">;</span>
               </motion.div>
             </motion.div>
           </div>

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaEnvelope,
@@ -10,6 +10,7 @@ import {
   FaTimes,
   FaSpinner,
   FaCopy,
+  FaWhatsapp,
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 import emailjs from "@emailjs/browser";
@@ -20,7 +21,22 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-function Contact() {
+const PACKAGE_OPTIONS = [
+  "Website - Basic Landing Page (₹5,000 – ₹7,000)",
+  "Website - Standard Business Website (₹8,000 – ₹10,000)",
+  "Website - Advanced Business Website (₹13,000 – ₹18,000)",
+  "Website - Premium Custom Website (₹20,000 – ₹25,000)",
+  "Software - Basic Web App (₹15,000 onwards)",
+  "Software - Standard Web App (₹35,000 onwards)",
+  "Software - Professional Software (₹75,000 onwards)",
+  "Software - Enterprise Platform (₹1,50,000 onwards)",
+  "Custom Freelance Project Inquiry",
+  "Full-Time / Job Opportunity",
+];
+
+function Contact({ selectedPackage = "" }) {
+  const [inquiryType, setInquiryType] = useState("freelance");
+  const [servicePackage, setServicePackage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,6 +45,13 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (selectedPackage) {
+      setInquiryType("freelance");
+      setServicePackage(selectedPackage);
+    }
+  }, [selectedPackage]);
 
   const showToast = useCallback((type, message) => {
     setToast({ type, message });
@@ -58,10 +81,15 @@ function Contact() {
 
       setIsSubmitting(true);
 
+      const enrichedMessage = `[Inquiry Type: ${
+        inquiryType === "freelance" ? "Freelance Project" : "Full-Time / Job Role"
+      }]${servicePackage ? `\n[Package: ${servicePackage}]` : ""}\n\n${formData.message}`;
+
       try {
         if (!EMAILJS_SERVICE_ID || !EMAILJS_PUBLIC_KEY) {
-          // Graceful fallback to mailto if EmailJS credentials are not populated
-          window.location.href = `mailto:nnishat0079@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${encodeURIComponent(formData.email)}`;
+          window.location.href = `mailto:nnishat0079@gmail.com?subject=${encodeURIComponent(
+            `${inquiryType === "freelance" ? "Freelance Project" : "Job"} Inquiry from ${formData.name}`
+          )}&body=${encodeURIComponent(enrichedMessage)}%0A%0AFrom: ${encodeURIComponent(formData.email)}`;
           showToast("success", "Opening your default email client...");
           setFormData({ name: "", email: "", message: "" });
           return;
@@ -73,7 +101,7 @@ function Contact() {
           {
             from_name: formData.name,
             from_email: formData.email,
-            message: formData.message,
+            message: enrichedMessage,
           },
           EMAILJS_PUBLIC_KEY
         );
@@ -82,14 +110,13 @@ function Contact() {
         setFormData({ name: "", email: "", message: "" });
       } catch (error) {
         console.error("EmailJS error:", error);
-        // Fallback to mailto
-        window.location.href = `mailto:nnishat0079@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`;
+        window.location.href = `mailto:nnishat0079@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(enrichedMessage)}`;
         showToast("success", "Redirecting to your mail client...");
       } finally {
         setIsSubmitting(false);
       }
     },
-    [formData, showToast]
+    [formData, inquiryType, servicePackage, showToast]
   );
 
   const contactMethods = [
@@ -120,12 +147,8 @@ function Contact() {
     <>
       <SEOHead {...SEO_CONFIGS.contact} />
 
-      <section className="section-padding py-24 relative overflow-hidden">
-        {/* Ambient glow */}
-        <div className="absolute top-1/3 left-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+      <section className="section-padding py-14 sm:py-24 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 relative z-10">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -134,26 +157,26 @@ function Contact() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-violet-700 text-xs font-semibold tracking-wider uppercase mb-3 shadow-sm">
               <HiSparkles />
               <span>Let's Build Together</span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
               Get In{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                 Touch
               </span>
             </h2>
 
-            <p className="text-neutral-400 text-base md:text-lg max-w-xl mx-auto mt-3">
-              Looking for a Full-Stack Web Developer for full-time roles, contract work, or bespoke client platforms?
+            <p className="text-slate-600 text-base md:text-lg max-w-xl mx-auto mt-3">
+              Connect for freelance website &amp; custom software projects, or full-stack development opportunities.
             </p>
           </motion.div>
 
           {/* Grid Layout */}
           <div className="grid lg:grid-cols-5 gap-8">
-            {/* Left: Contact Form */}
+            {/* Left: 3D Contact & Freelance Inquiry Form */}
             <motion.div
               initial={{ opacity: 0, x: -25 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -161,54 +184,110 @@ function Contact() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-3"
             >
-              <div className="bg-neutral-900/60 backdrop-blur-xl rounded-2xl p-6 md:p-8 border border-neutral-800/80 hover:border-cyan-500/30 transition-all duration-300">
-                <h3 className="text-xl font-bold text-white mb-2">Send a Message</h3>
-                <p className="text-xs text-neutral-400 mb-6">
-                  Fill in your details below and I'll respond within 24 hours.
-                </p>
+              <div className="glass-3d-card rounded-3xl p-6 md:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900">Send a Message</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Fill in your details below and I'll respond within 24 hours.
+                    </p>
+                  </div>
+
+                  {/* Inquiry Type Switch */}
+                  <div className="inline-flex p-1 rounded-xl bg-purple-50 border border-purple-100">
+                    <button
+                      type="button"
+                      onClick={() => setInquiryType("freelance")}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        inquiryType === "freelance"
+                          ? "bg-violet-600 text-white shadow-sm"
+                          : "text-slate-600 hover:text-violet-700"
+                      }`}
+                    >
+                      Freelance Project
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInquiryType("job")}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        inquiryType === "job"
+                          ? "bg-violet-600 text-white shadow-sm"
+                          : "text-slate-600 hover:text-violet-700"
+                      }`}
+                    >
+                      Job / Hiring
+                    </button>
+                  </div>
+                </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 text-sm transition-all"
-                      placeholder="e.g. John Doe"
-                      required
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Your Name
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-xl bg-purple-50/40 border border-purple-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-sm transition-all"
+                        placeholder="e.g. Rahul Sharma"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Your Email
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 rounded-xl bg-purple-50/40 border border-purple-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-sm transition-all"
+                        placeholder="e.g. rahul@company.com"
+                        required
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                      Your Email
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 text-sm transition-all"
-                      placeholder="e.g. john@example.com"
-                      required
-                    />
-                  </div>
+                  {inquiryType === "freelance" && (
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Select Package / Service (Optional)
+                      </label>
+                      <select
+                        value={servicePackage}
+                        onChange={(e) => setServicePackage(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-purple-50/40 border border-purple-200 text-slate-800 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-sm transition-all"
+                      >
+                        <option value="">-- Choose a Package or Custom Scope --</option>
+                        {PACKAGE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
 
                   <div>
-                    <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                      Message
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Project Details / Message
                     </label>
                     <textarea
                       name="message"
                       rows={4}
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 rounded-xl bg-neutral-950/80 border border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 text-sm transition-all resize-none"
-                      placeholder="Tell me about your project, team, or opportunity..."
+                      className="w-full px-4 py-3 rounded-xl bg-purple-50/40 border border-purple-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-sm transition-all resize-none"
+                      placeholder={
+                        inquiryType === "freelance"
+                          ? "Tell me about your website, web app, or custom software requirements..."
+                          : "Tell me about the role, team, or opportunity..."
+                      }
                       required
                     />
                   </div>
@@ -216,7 +295,7 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 text-neutral-950 font-bold hover:scale-[1.01] shadow-lg shadow-cyan-500/20 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white font-bold hover:scale-[1.01] shadow-lg shadow-purple-500/25 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -225,7 +304,9 @@ function Contact() {
                       </>
                     ) : (
                       <>
-                        <span>Send Message</span>
+                        <span>
+                          {inquiryType === "freelance" ? "Request Freelance Quote" : "Send Message"}
+                        </span>
                         <FaPaperPlane className="text-xs" />
                       </>
                     )}
@@ -245,15 +326,15 @@ function Contact() {
               {contactMethods.map((method, index) => (
                 <div
                   key={index}
-                  className="p-5 rounded-2xl bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 hover:border-cyan-500/40 transition-all duration-300 flex items-center justify-between gap-4 group"
+                  className="p-5 rounded-2xl glass-3d-card flex items-center justify-between gap-4 group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-base group-hover:scale-110 transition-transform">
+                    <div className="w-11 h-11 rounded-xl bg-purple-100 border border-purple-200 flex items-center justify-center text-violet-700 text-base group-hover:scale-110 transition-transform">
                       <method.icon />
                     </div>
                     <div>
-                      <p className="text-xs text-neutral-400">{method.label}</p>
-                      <p className="text-sm font-semibold text-white mt-0.5">
+                      <p className="text-xs text-slate-500">{method.label}</p>
+                      <p className="text-sm font-semibold text-slate-900 mt-0.5">
                         {method.value}
                       </p>
                     </div>
@@ -263,24 +344,51 @@ function Contact() {
                     href={method.href}
                     target={method.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 hover:underline flex-shrink-0"
+                    className="text-xs font-semibold text-violet-700 hover:text-violet-900 hover:underline flex-shrink-0"
                   >
                     {method.action}
                   </a>
                 </div>
               ))}
 
+              {/* WhatsApp Direct Freelance Connect */}
+              <a
+                href={`https://wa.me/917205997890?text=${encodeURIComponent(
+                  servicePackage
+                    ? `Hi Nishat, I'm interested in your ${servicePackage} package.`
+                    : "Hi Nishat, I would like to discuss a freelance project."
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-white border border-emerald-200 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-between group block"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl group-hover:scale-110 transition-transform shadow-sm">
+                    <FaWhatsapp />
+                  </div>
+                  <div>
+                    <p className="text-xs text-emerald-700 font-semibold">Instant Freelance Chat</p>
+                    <p className="text-sm font-bold text-slate-900 mt-0.5">
+                      Chat on WhatsApp
+                    </p>
+                  </div>
+                </div>
+                <span className="text-xs font-mono font-semibold text-emerald-700 group-hover:translate-x-1 transition-transform">
+                  Message ↗
+                </span>
+              </a>
+
               {/* Quick Copy Email Card */}
-              <div className="p-5 rounded-2xl bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 flex items-center justify-between">
+              <div className="p-5 rounded-2xl glass-3d-card flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-neutral-400">Quick Copy</p>
-                  <p className="text-xs font-mono text-neutral-200 mt-0.5">
+                  <p className="text-xs text-slate-500">Quick Copy</p>
+                  <p className="text-xs font-mono text-slate-800 mt-0.5">
                     nnishat0079@gmail.com
                   </p>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-violet-700 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <FaCopy className="text-[11px]" />
                   <span>{copied ? "Copied!" : "Copy"}</span>
@@ -292,20 +400,20 @@ function Contact() {
                 href="https://www.linkedin.com/in/nishat-anjum-a10668206"
                 target="_blank"
                 rel="noreferrer"
-                className="p-5 rounded-2xl bg-gradient-to-r from-blue-600/10 via-cyan-600/10 to-transparent border border-blue-500/20 hover:border-blue-500/50 transition-all duration-300 flex items-center justify-between group block"
+                className="p-5 rounded-2xl bg-gradient-to-r from-violet-50 via-purple-50 to-white border border-purple-200 hover:border-violet-400 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-between group block"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-violet-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition-transform shadow-sm">
                     <FaLinkedin />
                   </div>
                   <div>
-                    <p className="text-xs text-blue-300 font-medium">LinkedIn Network</p>
-                    <p className="text-sm font-bold text-white mt-0.5">
+                    <p className="text-xs text-violet-700 font-semibold">LinkedIn Network</p>
+                    <p className="text-sm font-bold text-slate-900 mt-0.5">
                       Connect with Nishat Anjum
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition-transform">
+                <span className="text-xs font-mono font-semibold text-violet-700 group-hover:translate-x-1 transition-transform">
                   Connect ↗
                 </span>
               </a>
@@ -322,14 +430,14 @@ function Contact() {
               exit={{ opacity: 0, y: 20 }}
               className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-xl backdrop-blur-md text-sm font-medium ${
                 toast.type === "success"
-                  ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/30"
-                  : "bg-red-950/90 text-red-300 border border-red-500/30"
+                  ? "bg-white text-violet-900 border border-purple-200"
+                  : "bg-red-50 text-red-700 border border-red-200"
               }`}
             >
               {toast.type === "success" ? (
-                <FaCheckCircle className="text-emerald-400" />
+                <FaCheckCircle className="text-violet-600" />
               ) : (
-                <FaTimes className="text-red-400" />
+                <FaTimes className="text-red-500" />
               )}
               <span>{toast.message}</span>
             </motion.div>
