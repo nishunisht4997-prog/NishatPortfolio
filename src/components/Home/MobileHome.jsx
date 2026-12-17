@@ -91,7 +91,7 @@ const MobileHome = memo(() => {
               <FaGithub size={24} />
             </a>
             <a 
-              href="https://linkedin.com/in/nishat-anjum" 
+              href="https://www.linkedin.com/in/nishat-a-a10668206?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-slate-400 hover:text-blue-400 p-2 rounded-lg hover:bg-slate-800/50 transition-colors"

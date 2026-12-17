@@ -13,7 +13,7 @@ const Footer = () => {
     {
       name: 'LinkedIn',
       icon: FaLinkedin,
-      url: 'https://www.linkedin.com/in/nishat-anjum-a10668206',
+      url: 'https://www.linkedin.com/in/nishat-a-a10668206?utm_source=share_via&utm_content=profile&utm_medium=member_android',
     },
     {
       name: 'Email',

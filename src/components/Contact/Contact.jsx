@@ -397,7 +397,7 @@ function Contact({ selectedPackage = "" }) {
 
               {/* LinkedIn Link Card */}
               <a
-                href="https://www.linkedin.com/in/nishat-anjum-a10668206"
+                href="https://www.linkedin.com/in/nishat-a-a10668206?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                 target="_blank"
                 rel="noreferrer"
                 className="p-5 rounded-2xl bg-gradient-to-r from-violet-50 via-purple-50 to-white border border-purple-200 hover:border-violet-400 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-between group block"

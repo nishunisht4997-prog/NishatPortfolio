@@ -220,7 +220,7 @@ function Navbar() {
               {/* Social Links */}
               <div className="flex items-center gap-2 mr-1">
                 <motion.a
-                  href="https://www.linkedin.com/in/nishat-anjum-a10668206"
+                  href="https://www.linkedin.com/in/nishat-a-a10668206?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                   target="_blank"
                   rel="noreferrer"
                   className="w-10 h-10 rounded-xl bg-white/90 border border-purple-100 flex items-center justify-center text-slate-600 hover:text-violet-700 hover:border-purple-300 shadow-sm transition-all duration-300"
@@ -381,7 +381,7 @@ function Navbar() {
               <div className="fixed bottom-0 right-0 w-full max-w-sm p-5 border-t border-purple-100 bg-white/95 backdrop-blur-sm">
                 <div className="flex items-center gap-3">
                   <motion.a
-                    href="https://www.linkedin.com/in/nishat-anjum-a10668206"
+                    href="https://www.linkedin.com/in/nishat-a-a10668206?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                     target="_blank"
                     rel="noreferrer"
                     className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-md shadow-purple-500/20 transition-all duration-300"
